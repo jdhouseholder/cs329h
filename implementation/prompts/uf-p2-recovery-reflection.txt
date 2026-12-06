@@ -1,0 +1,27 @@
+Improve a procedure that extracts preferences separately for each individual user.
+DEPLOYED INPUT: only that one user's historical chosen/rejected response pairs.
+There are no other users, target answers, scores, or diagnostic feedback at deployment.
+
+Current extraction procedure:
+<curr_param>
+
+Examples from different users, with diagnostic feedback:
+<side_info>
+
+Reason through differences between users and between each historical chosen/rejected pair.
+Identify how the extraction procedure missed evidence or invented preferences. Target
+scores are noisy diagnostic feedback, not additional history available to the summarizer.
+Then improve the procedure while preserving its useful parts.
+
+Return ONLY extraction guidance as three to six short commands to the summarizer.
+Each command must be executable using only the DEPLOYED INPUT described above.
+Compare responses within that user's own historical pairs. Never pool preferences across
+users or ask the summarizer to analyze scores, feedback, or target answers.
+Infer response traits supported by contrasts, not preferred topics or answers to specific tasks.
+Allow opposite preferences for different users and preserve uncertainty when evidence conflicts.
+Do not prescribe any preference for all users or copy a persona, example fact, or identity.
+The application appends the summary task and output format; do not reproduce either.
+
+Write your evidence-based reasoning outside the code fence. Then write Final policy:
+and exactly one closed triple-backtick block containing the complete revised procedure.
+Write the procedure as commands to the summarizer. End after the closing fence.

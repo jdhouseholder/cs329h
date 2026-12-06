@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "runs": [
+    {
+      "dataset": "uf-p-2",
+      "label": "UF-P2",
+      "path": "../outputs/uf-p2-gepa-plus-paper-42-20261124T170331Z"
+    },
+    {
+      "dataset": "uf-p-4",
+      "label": "UF-P4",
+      "path": "../outputs/uf-p4-gepa-logp-sampled-50w-42-20261124T213346Z"
+    },
+    {
+      "dataset": "prism",
+      "label": "PRISM",
+      "path": "../outputs/prism-gepa-logp-3b-42-20261124T075003Z"
+    }
+  ]
+}

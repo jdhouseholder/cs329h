@@ -1,0 +1,10 @@
+[Unit]
+Description=Check the CS329H final training batch %i
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/cs329h/implementation
+Environment=HF_HOME=%h/cs329h/implementation/.cache/huggingface HF_HUB_OFFLINE=1
+ExecStart=%h/cs329h/implementation/.venv/bin/python -m ops.poll_final_batch outputs/%i
+StandardOutput=append:%h/cs329h/implementation/outputs/%i/poller.log
+StandardError=inherit

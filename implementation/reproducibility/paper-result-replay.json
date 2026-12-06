@@ -1,0 +1,530 @@
+{
+  "date": "2026-12-02",
+  "run_manifest": "plots/paper-runs.json",
+  "manifest_sha256": "8745e025839eed30c176efdcfd6e6688f7c6154d46c2449a382a1e7038f9de19",
+  "plus_published_comparators": "https://proceedings.iclr.cc/paper_files/paper/2026/file/c7af751b5e0a407c62ac023e3cb381f9-Paper-Conference.pdf",
+  "final_checkpoint_replay": {
+    "module": "experiment.test_scores",
+    "command_from_implementation": ".venv/bin/python -m experiment.test_scores --device cuda --output NEW_REPLAY_DIRECTORY outputs/uf-p2-gepa-plus-paper-42-20261124T170331Z outputs/uf-p4-gepa-logp-sampled-50w-42-20261124T213346Z outputs/prism-gepa-logp-3b-42-20261124T075003Z",
+    "device": "NVIDIA GeForce RTX 5090",
+    "torch": "2.7.1+cu128",
+    "parameter_dtype": "float32",
+    "forward_autocast_dtype": "bfloat16",
+    "summary_source": "Archived final evaluation draw for each test row",
+    "accuracy_rule": "chosen_reward > rejected_reward",
+    "scorer_source_sha256": {
+      "test_scores.py": "0663d4c645e8bfe5260b32285b22d4876a646bd083855e44804a2170c38d9f6b",
+      "models.py": "68e02d70b3bfac6f4520b4aded45f2ba628c58b78bef8b1b9f5ef1982781815e",
+      "summary.py": "b39880b772bcd6ef86ac8035cc61aa5b0d9d05d9f65c9af01d1503ab25f4c98d",
+      "adapter.py": "b093fd1499110de5f8017fdf3828570bcec3f76a9b032d3476061e3434557cc6",
+      "scoring.py": "d06875b6ccf1916ed9c1093086456acca2e33671cdb59de530dc2aadb78679c2",
+      "data.py": "afd7b44d77bfad8943e73676f2351ff7eb6a4877b4efad48403026a677241b93"
+    }
+  },
+  "input_check": "With the archived left-padding tokenizer, the project scorer and the vendored PLUS evaluator produced identical padded input IDs and attention masks for every official test pair. The fixed_checkpoint_plus_padding check passes the same raw eval_prompt, eval_chosen, eval_rejected, saved summaries and frozen weights through PersonalizedExperienceMaker.evaluate_reward_model with the pinned base reward tokenizer's default right padding. It uses CUDA BF16 autocast, one pair per forward pass, and records rewards in chosen, rejected order.",
+  "training_check": "Matched every reported training accuracy, loss and post-update parameter hash to its event log. On the opening rollout of each run, GPU forward passes from the seeded initial reward model reproduced training-mode loss and correct count on train_* pairs with incoming summaries, and both scalar rewards for the incoming and selected policies on reward_* pairs.",
+  "archived_sampling_replay": {
+    "status": "passed",
+    "rounds": 273,
+    "parent_and_minibatch_choices_replayed": 4924,
+    "seed_policy": "config.seed + round_index, shared Python RNG"
+  },
+  "runs": [
+    {
+      "dataset": "uf-p-2",
+      "run": "uf-p2-gepa-plus-paper-42-20261124T170331Z",
+      "final_reward_parameter_sha256": "39bf65e9901f149b987956f5d004bcf84275a82f4436f7ff8ae7bcb1bf5947d6",
+      "saved_predictions_sha256": "437f9b4594a52322795eec7b920c192989fda09be178d2e0f84dc78499c84554",
+      "replayed_predictions_sha256": "437f9b4594a52322795eec7b920c192989fda09be178d2e0f84dc78499c84554",
+      "official_test_pairs": 2000,
+      "exact_gpu_reward_matches": 4000,
+      "strict_wins": 1397,
+      "exact_ties": 24,
+      "maximum_reward_input_tokens": 1074,
+      "optimizer_events_matching_curves": 39,
+      "post_update_hashes_matching_events": 39,
+      "test_source_sha256": "4f0ab1a67163f68be1ac7ebaa630f2479223167cd65c228c2e82cf66d999a2a3",
+      "instruction_file_sha256": "49c898345604daa4e595d3bf508d4751bc3a211a3902b17739f4266b552d6cde",
+      "checkpoint_weights_file_sha256": "fb8231a4e49fd43b1a7d563bb9bd2e52741c2d5af714a6609bab45355fdaf082",
+      "accuracy_percent": 69.85,
+      "published_plus_ppo_percent": 69.4,
+      "difference_percentage_points": 0.45,
+      "archived_search_pairs_checked": 83808,
+      "opening_rollout_gpu": {
+        "initial_reward_parameter_sha256": "6b337d7ba7edbd5d079c99a8c5b1278c67c9b91164584f91c5b9e4e1fb20ecdc",
+        "rollout_pairs": 256,
+        "training_correct": 125,
+        "training_mean_loss": 0.695547781419009,
+        "selected_candidate": 6,
+        "search_reward_values_matched": 1024
+      },
+      "matching_padded_inputs_with_archived_tokenizer": 2000,
+      "fixed_checkpoint_plus_padding": {
+        "archived_padding_side": "left",
+        "base_tokenizer_padding_side": "right",
+        "matching_nonpadding_token_pairs": 2000,
+        "matching_padded_input_pairs": 6,
+        "matching_scalar_rewards": 2643,
+        "maximum_absolute_reward_difference": 0.0799560546875,
+        "strict_wins": 1397,
+        "exact_ties": 33,
+        "accuracy_percent": 69.85,
+        "changed_correctness_count": 26,
+        "changed_correctness": [
+          {
+            "example_id": "uf-p-2/test/7",
+            "archived_rewards": [
+              -0.6875,
+              -0.67578125
+            ],
+            "reference_rewards": [
+              -0.671875,
+              -0.67578125
+            ]
+          },
+          {
+            "example_id": "uf-p-2/test/78",
+            "archived_rewards": [
+              -0.5625,
+              -0.5703125
+            ],
+            "reference_rewards": [
+              -0.5703125,
+              -0.5703125
+            ]
+          },
+          {
+            "example_id": "uf-p-2/test/146",
+            "archived_rewards": [
+              -0.69140625,
+              -0.6875
+            ],
+            "reference_rewards": [
+              -0.68359375,
+              -0.6875
+            ]
+          },
+          {
+            "example_id": "uf-p-2/test/216",
+            "archived_rewards": [
+              -0.56640625,
+              -0.56640625
+            ],
+            "reference_rewards": [
+              -0.55859375,
+              -0.56640625
+            ]
+          },
+          {
+            "example_id": "uf-p-2/test/287",
+            "archived_rewards": [
+              -0.68359375,
+              -0.69140625
+            ],
+            "reference_rewards": [
+              -0.69140625,
+              -0.69140625
+            ]
+          },
+          {
+            "example_id": "uf-p-2/test/369",
+            "archived_rewards": [
+              -0.62109375,
+              -0.625
+            ],
+            "reference_rewards": [
+              -0.625,
+              -0.625
+            ]
+          },
+          {
+            "example_id": "uf-p-2/test/385",
+            "archived_rewards": [
+              -0.59375,
+              -0.6015625
+            ],
+            "reference_rewards": [
+              -0.59375,
+              -0.59375
+            ]
+          },
+          {
+            "example_id": "uf-p-2/test/439",
+            "archived_rewards": [
+              -0.56640625,
+              -0.5703125
+            ],
+            "reference_rewards": [
+              -0.57421875,
+              -0.5703125
+            ]
+          },
+          {
+            "example_id": "uf-p-2/test/557",
+            "archived_rewards": [
+              -0.56640625,
+              -0.57421875
+            ],
+            "reference_rewards": [
+              -0.57421875,
+              -0.57421875
+            ]
+          },
+          {
+            "example_id": "uf-p-2/test/696",
+            "archived_rewards": [
+              -0.56640625,
+              -0.5703125
+            ],
+            "reference_rewards": [
+              -0.5703125,
+              -0.5703125
+            ]
+          },
+          {
+            "example_id": "uf-p-2/test/745",
+            "archived_rewards": [
+              -0.5625,
+              -0.56640625
+            ],
+            "reference_rewards": [
+              -0.56640625,
+              -0.56640625
+            ]
+          },
+          {
+            "example_id": "uf-p-2/test/764",
+            "archived_rewards": [
+              -0.69921875,
+              -0.69921875
+            ],
+            "reference_rewards": [
+              -0.6953125,
+              -0.69921875
+            ]
+          },
+          {
+            "example_id": "uf-p-2/test/916",
+            "archived_rewards": [
+              -0.68359375,
+              -0.67578125
+            ],
+            "reference_rewards": [
+              -0.671875,
+              -0.67578125
+            ]
+          },
+          {
+            "example_id": "uf-p-2/test/1115",
+            "archived_rewards": [
+              -0.5625,
+              -0.5625
+            ],
+            "reference_rewards": [
+              -0.5625,
+              -0.56640625
+            ]
+          },
+          {
+            "example_id": "uf-p-2/test/1170",
+            "archived_rewards": [
+              -0.5703125,
+              -0.56640625
+            ],
+            "reference_rewards": [
+              -0.5703125,
+              -0.57421875
+            ]
+          },
+          {
+            "example_id": "uf-p-2/test/1186",
+            "archived_rewards": [
+              -0.6796875,
+              -0.68359375
+            ],
+            "reference_rewards": [
+              -0.6796875,
+              -0.67578125
+            ]
+          },
+          {
+            "example_id": "uf-p-2/test/1362",
+            "archived_rewards": [
+              -0.671875,
+              -0.671875
+            ],
+            "reference_rewards": [
+              -0.671875,
+              -0.67578125
+            ]
+          },
+          {
+            "example_id": "uf-p-2/test/1487",
+            "archived_rewards": [
+              -0.72265625,
+              -0.7265625
+            ],
+            "reference_rewards": [
+              -0.7265625,
+              -0.7265625
+            ]
+          },
+          {
+            "example_id": "uf-p-2/test/1582",
+            "archived_rewards": [
+              -0.703125,
+              -0.703125
+            ],
+            "reference_rewards": [
+              -0.703125,
+              -0.70703125
+            ]
+          },
+          {
+            "example_id": "uf-p-2/test/1621",
+            "archived_rewards": [
+              -0.70703125,
+              -0.703125
+            ],
+            "reference_rewards": [
+              -0.70703125,
+              -0.7109375
+            ]
+          },
+          {
+            "example_id": "uf-p-2/test/1631",
+            "archived_rewards": [
+              -0.62109375,
+              -0.625
+            ],
+            "reference_rewards": [
+              -0.62109375,
+              -0.6171875
+            ]
+          },
+          {
+            "example_id": "uf-p-2/test/1669",
+            "archived_rewards": [
+              -0.58203125,
+              -0.578125
+            ],
+            "reference_rewards": [
+              -0.58203125,
+              -0.5859375
+            ]
+          },
+          {
+            "example_id": "uf-p-2/test/1685",
+            "archived_rewards": [
+              -0.7265625,
+              -0.734375
+            ],
+            "reference_rewards": [
+              -0.734375,
+              -0.734375
+            ]
+          },
+          {
+            "example_id": "uf-p-2/test/1687",
+            "archived_rewards": [
+              -0.72265625,
+              -0.71875
+            ],
+            "reference_rewards": [
+              -0.71484375,
+              -0.71875
+            ]
+          },
+          {
+            "example_id": "uf-p-2/test/1764",
+            "archived_rewards": [
+              -0.66015625,
+              -0.6640625
+            ],
+            "reference_rewards": [
+              -0.66015625,
+              -0.66015625
+            ]
+          },
+          {
+            "example_id": "uf-p-2/test/1789",
+            "archived_rewards": [
+              -2.578125,
+              -2.578125
+            ],
+            "reference_rewards": [
+              -2.5625,
+              -2.578125
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "dataset": "uf-p-4",
+      "run": "uf-p4-gepa-logp-sampled-50w-42-20261124T213346Z",
+      "final_reward_parameter_sha256": "259e634edd0407090cf91a31caea4475b76b6edcdc79a3ad3a00b14bdf7b32b4",
+      "saved_predictions_sha256": "6adfa0f4c106c7f69058cd8dccedff8da6f989596d8e3780fa27bad71cf5c3b2",
+      "replayed_predictions_sha256": "6adfa0f4c106c7f69058cd8dccedff8da6f989596d8e3780fa27bad71cf5c3b2",
+      "official_test_pairs": 2000,
+      "exact_gpu_reward_matches": 4000,
+      "strict_wins": 1254,
+      "exact_ties": 1,
+      "maximum_reward_input_tokens": 1044,
+      "optimizer_events_matching_curves": 156,
+      "post_update_hashes_matching_events": 156,
+      "test_source_sha256": "6fe3f87511d63270aa43ffd97e95418b951107d9947fdee2809f30fab299ff6f",
+      "instruction_file_sha256": "04a38386c5669d87105c599a5249c54ac70ec406fb9c74058690a06e56792673",
+      "checkpoint_weights_file_sha256": "c0bf47b52fa96f367c4fa01f3b223ae269ab6667d4c840133980482d05f67c2d",
+      "accuracy_percent": 62.7,
+      "published_plus_ppo_percent": 62.1,
+      "difference_percentage_points": 0.6,
+      "archived_search_pairs_checked": 334770,
+      "opening_rollout_gpu": {
+        "initial_reward_parameter_sha256": "6b337d7ba7edbd5d079c99a8c5b1278c67c9b91164584f91c5b9e4e1fb20ecdc",
+        "rollout_pairs": 256,
+        "training_correct": 125,
+        "training_mean_loss": 0.6979137030430138,
+        "selected_candidate": 4,
+        "search_reward_values_matched": 1024
+      },
+      "matching_padded_inputs_with_archived_tokenizer": 2000,
+      "fixed_checkpoint_plus_padding": {
+        "archived_padding_side": "left",
+        "base_tokenizer_padding_side": "right",
+        "matching_nonpadding_token_pairs": 2000,
+        "matching_padded_input_pairs": 7,
+        "matching_scalar_rewards": 2477,
+        "maximum_absolute_reward_difference": 0.0126953125,
+        "strict_wins": 1255,
+        "exact_ties": 0,
+        "accuracy_percent": 62.75,
+        "changed_correctness_count": 3,
+        "changed_correctness": [
+          {
+            "example_id": "uf-p-4/test/338",
+            "archived_rewards": [
+              -0.1865234375,
+              -0.1923828125
+            ],
+            "reference_rewards": [
+              -0.1865234375,
+              -0.1845703125
+            ]
+          },
+          {
+            "example_id": "uf-p-4/test/1452",
+            "archived_rewards": [
+              -0.0673828125,
+              -0.064453125
+            ],
+            "reference_rewards": [
+              -0.0673828125,
+              -0.06884765625
+            ]
+          },
+          {
+            "example_id": "uf-p-4/test/1835",
+            "archived_rewards": [
+              -0.1923828125,
+              -0.1865234375
+            ],
+            "reference_rewards": [
+              -0.1845703125,
+              -0.1865234375
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "dataset": "prism",
+      "run": "prism-gepa-logp-3b-42-20261124T075003Z",
+      "final_reward_parameter_sha256": "21afe5d706536c29fd554a78f1b02154c60fa7e66b1eb97c8958659dd47eedfe",
+      "saved_predictions_sha256": "e958b51e892e530d52b0dc20059f4d13b44c951274fbfccf0ff0d9294f1f363a",
+      "replayed_predictions_sha256": "e958b51e892e530d52b0dc20059f4d13b44c951274fbfccf0ff0d9294f1f363a",
+      "official_test_pairs": 1000,
+      "exact_gpu_reward_matches": 2000,
+      "strict_wins": 637,
+      "exact_ties": 0,
+      "maximum_reward_input_tokens": 1098,
+      "optimizer_events_matching_curves": 78,
+      "post_update_hashes_matching_events": 78,
+      "test_source_sha256": "aea201fa3035f5054e354ef95b15fbcf33d1ee078c80478174c145506896b9dd",
+      "instruction_file_sha256": "927e15dc8168d25229484f0c32e7e9c44272ef3431ac9b207e3d0a7fb642ddc3",
+      "checkpoint_weights_file_sha256": "9e623c0f9141a61b72085068820316e79f220e4da5179b2ee25a59d11420751f",
+      "accuracy_percent": 63.7,
+      "published_plus_ppo_percent": 62.9,
+      "difference_percentage_points": 0.8,
+      "archived_search_pairs_checked": 167112,
+      "opening_rollout_gpu": {
+        "initial_reward_parameter_sha256": "6b337d7ba7edbd5d079c99a8c5b1278c67c9b91164584f91c5b9e4e1fb20ecdc",
+        "rollout_pairs": 256,
+        "training_correct": 124,
+        "training_mean_loss": 0.6990196598926559,
+        "selected_candidate": 2,
+        "search_reward_values_matched": 1024
+      },
+      "matching_padded_inputs_with_archived_tokenizer": 1000,
+      "fixed_checkpoint_plus_padding": {
+        "archived_padding_side": "left",
+        "base_tokenizer_padding_side": "right",
+        "matching_nonpadding_token_pairs": 1000,
+        "matching_padded_input_pairs": 18,
+        "matching_scalar_rewards": 1190,
+        "maximum_absolute_reward_difference": 0.078125,
+        "strict_wins": 638,
+        "exact_ties": 1,
+        "accuracy_percent": 63.8,
+        "changed_correctness_count": 3,
+        "changed_correctness": [
+          {
+            "example_id": "prism/test/587",
+            "archived_rewards": [
+              0.5078125,
+              0.51171875
+            ],
+            "reference_rewards": [
+              0.5234375,
+              0.51171875
+            ]
+          },
+          {
+            "example_id": "prism/test/632",
+            "archived_rewards": [
+              -0.07177734375,
+              -0.0966796875
+            ],
+            "reference_rewards": [
+              -0.07177734375,
+              -0.06884765625
+            ]
+          },
+          {
+            "example_id": "prism/test/638",
+            "archived_rewards": [
+              -0.341796875,
+              -0.33984375
+            ],
+            "reference_rewards": [
+              -0.341796875,
+              -0.353515625
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "regenerated_release_sha256": {
+    "final-accuracy.csv": "d999530c2503d82127a07f3d64cdf927686f9fc7da65b8f0037b6299c200d310",
+    "sources.json": "73fed28908d681ed021c0412bd1b85498272c6570696d5b24c537fd7bbae3118",
+    "test-rewards.csv": "c25fe45abbe4b80155f47f856affc2a8af04e2ad6b4236e1b6a6734acf2925e1",
+    "training-curves.csv": "badf3e153d776ad225b63375945ed23b61418c5a37e406ed13c4d2152a90d74f"
+  },
+  "regenerated_png_sha256": {
+    "final-accuracy.png": "b0e62c527cd8794ed8c9fc05cedcad59bcdd7ff54e50f0f2f9ef18fab4b198ee",
+    "search-diagnostics.png": "7243d092a4c074ab35860dc43efa8984aee511a8fb880de8ba86ef60c45fd6a5",
+    "training-curves.png": "f7f9a6805ccb9122bb9de793f350ff5b7f0151d3e21c6b4bdbcd8dafd297b093"
+  },
+  "plus_evaluator_script": "scripts/check-plus-evaluator.py"
+}

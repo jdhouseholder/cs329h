@@ -1,0 +1,4 @@
+dataset,seed,complete,completed_rounds,planned_rounds,gepa_accuracy_percent,gepa_correct,test_examples,plus_accuracy_percent,gepa_minus_plus_pp,plus_seeds,plus_interval_95_pp
+uf-p-2,42,True,39,39,70.2,1404,2000,69.4,0.8,3,2.81
+uf-p-4,42,True,156,156,62.7,1254,2000,62.1,0.6,3,0.69
+prism,42,True,78,78,64.2,642,1000,62.9,1.3,,

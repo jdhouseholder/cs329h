@@ -1,0 +1,16 @@
+{
+  "plus": {
+    "repository": "https://github.com/nam630/pluralistic_user_summary_public.git",
+    "commit": "4f0e7f9103422b3b45845e7f170c546504c2e269",
+    "source_directory": "openrlhf",
+    "local_changes": [
+      "Defer DeepSpeed and FlashAttention imports until their optional features are used."
+    ]
+  },
+  "gepa": {
+    "repository": "https://github.com/gepa-ai/gepa.git",
+    "commit": "ce5b0d6e3d6af6c6dbec6de2c54536bbb961d309",
+    "source_directory": "src/gepa",
+    "local_changes": []
+  }
+}

@@ -1,0 +1,10 @@
+[Unit]
+Description=Check the CS329H final training batch %i every ten minutes
+
+[Timer]
+OnCalendar=*:0/10
+AccuracySec=1s
+Persistent=true
+
+[Install]
+WantedBy=timers.target

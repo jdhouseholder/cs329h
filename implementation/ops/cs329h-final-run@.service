@@ -1,0 +1,8 @@
+[Unit]
+Description=Execute the reviewed CS329H final training batch %i
+
+[Service]
+Type=exec
+WorkingDirectory=%h/cs329h/implementation
+# The host configures uv and the existing MLflow tracking account in .bashrc.
+ExecStart=:/usr/bin/bash -ic 'exec "$@"' cs329h ./scripts/run-final-results.sh --execute outputs/%i

@@ -1,0 +1,9 @@
+Infer this user's priorities for future assistant responses from their historical choices.
+
+For each chosen/rejected pair, compare both responses in the context of the original request. Identify differences that plausibly explain the choice. A longer response may have been chosen for useful information rather than length, or rejected for unsupported claims rather than detail. Features shared by both responses provide little evidence about the choice. Do not treat every attribute of a chosen response as a preference.
+
+Look for trade-offs among usefulness, factual support, candor about uncertainty, following instructions, completeness, concision, tone, and presentation. Infer which qualities this user favors when they conflict; do not assume a preferred direction in advance.
+
+Combine evidence across pairs. Give greater weight to consistent contrasts, while retaining clear single-example preferences with limited scope. Preserve task-dependent preferences and uncertainty instead of forcing contradictory choices into one universal rule.
+
+State the most informative supported preferences for this user. Describe response attributes rather than repeating historical answers, topic facts, or a generic ideal assistant persona. The instructions for producing this summary are not evidence about the user's preferences; in particular, a short summary does not imply that the user prefers short answers.

@@ -1,0 +1,221 @@
+name: Lint, Test, and Build
+permissions:
+  contents: read
+
+on:
+  push:
+    branches: [main, release-*]
+  pull_request:
+    types: [opened, synchronize, reopened]
+  workflow_dispatch:
+  workflow_call:
+
+jobs:
+  fix:
+    name: Check Ruff Fix
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: "3.11"
+      - name: Install uv with caching
+        uses: astral-sh/setup-uv@1c37ad07a6a961277cf70c0d37d6f313000f5884 # v10.3.0
+        with:
+          enable-cache: true
+          cache-dependency-glob: |
+            **/pyproject.toml
+            **/uv.lock
+      - name: Create and activate virtual environment
+        run: |
+          uv venv .venv --python 3.11
+          echo "${{ github.workspace }}/.venv/bin" >> $GITHUB_PATH
+      - name: Install dependencies
+        run: uv sync -p .venv --locked --extra dev
+      - name: Ruff Check
+        run: |
+          uv run -p .venv ruff check --fix-only --diff --exit-non-zero-on-fix || (
+            echo ""
+            echo "❌ Ruff found issues that can be fixed automatically."
+            echo "💡 To fix them locally, run:"
+            echo ""
+            echo "    pre-commit run --all-files"
+            echo ""
+            echo "Then commit and push the changes."
+            exit 1
+          )
+
+  typecheck:
+    name: Type Check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: "3.11"
+      - name: Install uv with caching
+        uses: astral-sh/setup-uv@1c37ad07a6a961277cf70c0d37d6f313000f5884 # v10.3.0
+        with:
+          enable-cache: true
+          cache-dependency-glob: |
+            **/pyproject.toml
+            **/uv.lock
+      - name: Create and activate virtual environment
+        run: |
+          uv venv .venv --python 3.11
+          echo "${{ github.workspace }}/.venv/bin" >> $GITHUB_PATH
+      - name: Install dependencies
+        run: uv sync -p .venv --locked --extra dev
+      - name: Run Pyright
+        run: uv run -p .venv pyright
+
+  test:
+    name: Run Tests (${{ matrix.python-version }}${{ matrix.os == 'windows-latest' && ', Windows' || '' }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest]
+        python-version: ["3.10", "3.11", "3.12", "3.13", "3.14"]
+        # One Windows leg on the newest Python catches path, encoding, and
+        # file-locking bugs that never show up on Linux.
+        include:
+          - os: windows-latest
+            python-version: "3.14"
+    defaults:
+      run:
+        # Git Bash on Windows, so every step runs the same script on both OSes.
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install uv with caching
+        uses: astral-sh/setup-uv@1c37ad07a6a961277cf70c0d37d6f313000f5884 # v10.3.0
+        with:
+          enable-cache: true
+          cache-dependency-glob: |
+            **/pyproject.toml
+            **/uv.lock
+      - name: Create and activate virtual environment
+        run: |
+          uv venv .venv
+          if [ "$RUNNER_OS" = "Windows" ]; then bin_dir=Scripts; else bin_dir=bin; fi
+          echo "${{ github.workspace }}/.venv/$bin_dir" >> "$GITHUB_PATH"
+      - name: Install dependencies
+        run: |
+          uv sync -p .venv --locked --extra dev
+          uv pip list
+      - name: Run lint with tests
+        run: uv run -p .venv ruff check
+      - name: Run tests with pytest
+        run: uv run -p .venv pytest -vv -m "not llm_live and not extra" tests/
+      # - name: Install optional dependencies
+      #   run: uv sync -p .venv --locked --extra dev --extra test_extras
+      # - name: Run extra tests
+      #   run: uv run -p .venv pytest tests/ -m extra --extra
+
+  core_python315:
+    name: Python 3.15 Core
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: "3.15"
+      - uses: astral-sh/setup-uv@1c37ad07a6a961277cf70c0d37d6f313000f5884 # v10.3.0
+      - name: Create core-only environment
+        run: |
+          uv venv .venv --python 3.15
+          uv pip install -p .venv pip pytest
+      - name: Install core package and dependency-free DSPy extra
+        # The full/dev extras still depend on third-party Python 3.15 support.
+        # Use pip so the built distribution's Requires-Python is also checked.
+        run: uv run --no-sync -p .venv python -m pip install '.[dspy]'
+      - name: Check imports and core optimization with callable models
+        run: |
+          uv run --no-sync -p .venv python tests/ensure_gepa_dspy_dependency.py
+          uv run --no-sync -p .venv pytest -q tests/test_import.py tests/test_optimize.py tests/test_instruction_proposal.py tests/test_result.py
+
+  dspy_compatibility:
+    name: DSPy Compatibility (pinned)
+    # Pinned DSPy only, so a failure here can only come from the GEPA change
+    # under test. DSPy latest and main run post-merge in dspy_compatibility.yml.
+    uses: ./.github/workflows/dspy_contract.yml
+    with:
+      dspy-versions: '["3.3.1"]'
+
+  # llm_call_test:
+  #   name: Run Tests with Real LM
+  #   runs-on: ubuntu-latest
+  #   services:
+  #     ollama:
+  #       image: ollama/ollama:latest
+  #       ports:
+  #         - 11434:11434
+  #   steps:
+  #     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+  #     - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+  #       with:
+  #         python-version: 3.11
+  #     - name: Install uv with caching
+  #       uses: astral-sh/setup-uv@1c37ad07a6a961277cf70c0d37d6f313000f5884 # v10.3.0
+  #       with:
+  #         enable-cache: true
+  #         cache-dependency-glob: |
+  #           **/pyproject.toml
+  #           **/uv.lock
+  #     - name: Create and activate virtual environment
+  #       run: |
+  #         uv venv .venv
+  #         echo "${{ github.workspace }}/.venv/bin" >> $GITHUB_PATH
+  #     - name: Install dependencies
+  #       run: |
+  #         uv sync --dev -p .venv --extra dev
+  #         uv pip list
+  #     - name: Pull LLM
+  #       run: |
+  #         timeout 60 bash -c 'until curl -f http://localhost:11434/api/version; do sleep 2; done'
+  #         curl -X POST http://localhost:11434/api/pull \
+  #           -H "Content-Type: application/json" \
+  #           -d '{"name": "llama3.2:3b"}'
+  #         echo "LM_FOR_TEST=ollama/llama3.2:3b" >> $GITHUB_ENV
+  #     - name: Run tests
+  #       run: uv run -p .venv pytest -m llm_call --llm_call -vv --durations=5 tests/
+
+  build_package:
+    name: Build Package
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.11", "3.12", "3.13", "3.14"]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install uv with caching
+        uses: astral-sh/setup-uv@1c37ad07a6a961277cf70c0d37d6f313000f5884 # v10.3.0
+        with:
+          enable-cache: true
+          cache-dependency-glob: |
+            **/pyproject.toml
+            **/uv.lock
+      - name: Create and activate virtual environment
+        run: |
+          uv venv .venv
+          echo "${{ github.workspace }}/.venv/bin" >> $GITHUB_PATH
+      - name: Install dependencies
+        run: uv sync -p .venv --locked --extra dev
+      - name: Build
+        run: uv run -p .venv python -m build
+      - name: Install built package
+        run: uv pip install dist/*.whl -p .venv
+      - name: Test import gepa
+        run: uv run -p .venv python -c "import gepa"
+      # Ensure gepa[dspy] does not bring in new packages
+      - name: Install dependencies
+        run: |
+          uv run --isolated --extra dspy python tests/ensure_gepa_dspy_dependency.py

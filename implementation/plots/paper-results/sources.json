@@ -1,0 +1,89 @@
+{
+  "manifest": "outputs/final-seed-42-reviewed/paper-runs.json",
+  "manifest_sha256": "1b2968e41811373ca337036788571c9d19b43d36184d30c44633d0a284d74152",
+  "runs": [
+    {
+      "dataset": "uf-p-2",
+      "run_directory": "final-seed-42-reviewed/runs/uf-p-2/attempt-001",
+      "run_file_sha256": {
+        "config.json": "28a0054560e482d301acdd0bfc2883828fa5acac85ddab516e833de6034384e3",
+        "metrics.json": "29620896ae9b7363ef201758b87dc287ca314023a85d7255d3a72d8b7f11c5fe",
+        "split.json": "ac4e4502342cdeb6e33160a59da40f3690ff4ce9c31a87dbeee57b5c2796af68",
+        "test-predictions.json": "a645b079fcfdfc69c4432b21afd85bd4ebe7fdac94b8d03e4d09cc6eee561c74",
+        "selected-instruction.txt": "af3ba1c2ece1d1d371e7664da1307378909f1ff4d7a5857550bd8c82d76273ea"
+      },
+      "selected_instruction": "1. **Identify Preference Dimensions:**\n   - Focus on identifying preference dimensions of the user's queries, paying attention to whether they require detailed and comprehensive explanations or brief, direct answers.\n   \n2. **Preserve Specific Terms and Accuracy:**\n   - Ensure that the summary respects exact terms and detailed reasoning provided in the context.\n   - Avoid summaries that reduce explanations to direct answers, while highlighting when concise, direct responses are preferred.\n\n3. **Maintain Focus on Relevance:**\n   - Focus the summary on the user's specific interest and preserve detailed explanations and reasoning steps.\n   - Avoid summarizing in a way that oversimplifies or provides only direct answers, while ensuring adherence to detailed reasoning when warranted.\n\n4. **Example-Based Considerations:**\n   - Understand the user's behavior by analyzing historical interactions.\n   - If the user often chooses detailed, comprehensive responses:\n     - Preserve comprehensive explanations and step-by-step reasoning.\n     - Highlight detailed and detailed explanations in small, well-structured explanations.\n   - If the user frequently rejects lengthy, detailed responses:\n     - Focus on brevity and the use of direct answers.\n     - Highlight direct, concise summaries when preferred.\n\nBy applying these instructions, the preference summarizer can maintain a balanced assessment of the user's preferences and tailor summaries accordingly.\n",
+      "summary_task_version": "fixed-v1",
+      "final_reward_parameter_sha256": "65188c4f61ea04fbb37068960c593cbeaa233c97ed43ba785e34b008d6a01e4a",
+      "data_sha256": {
+        "train.jsonl": "26c3ce0f5d41456d6975ea0fd32695ef19aa1935184dfdc75e95b5dc39dc55ef",
+        "test.jsonl": "4f0ab1a67163f68be1ac7ebaa630f2479223167cd65c228c2e82cf66d999a2a3"
+      }
+    },
+    {
+      "dataset": "uf-p-4",
+      "run_directory": "final-seed-42-reviewed/runs/uf-p-4/attempt-001",
+      "run_file_sha256": {
+        "config.json": "6871dc2a28b50a388fc4a7565a1653fa9961cc98eb0c21f54c03b0a3b1abe2ed",
+        "metrics.json": "b6c14b55b9b7c49239c9503be275cd17261be4a07e62990c0eb7573cf0bc8364",
+        "split.json": "0d5e35d11798c3ed932db86f28a49253573161caef1abe1db47ec21275ca9cc5",
+        "test-predictions.json": "dd6df1dd4010eef20ffdd93c4d12bc8301f0539b4def452b12ac42f2d465db7a",
+        "selected-instruction.txt": "8e945b529761ed42cefcd73c058ae3c7f5702420b73c5a16d7c2de833a182395"
+      },
+      "selected_instruction": "---\n1. **Identify Nuances and Detailed Explanations:**\n   - Clearly identify responses that emphasize step-by-step reasoning, detailed explanations, and provide supporting examples.\n   - Capture responses that delve into the reasons, context, and specific steps considered by the user.\n   - Ensure the summary captures the user's preference for detailed and nuanced explanations.\n\n2. **Preserve Patterns Based on Evidence:**\n   - Continuously adapt the summary based on the most explicit evidence from the user’s precise interactions.\n   - Reflect specific preferences without relying on generic praise; include specific details and examples.\n\n3. **Integrate User-Specific Patterns:**\n   - Integrate user-specific patterns into the summarization process to enhance clarity and relevance.\n   - Tailor the summaries to align with the user’s preference for detailed and organized responses, such as incorporating elaborations and context.\n\n4. **Align with User’s Interaction Nuances:**\n   - Capture nuanced patterns in users’ preferences and selective response styles.\n   - Tailor the summaries to reflect user’s history with a broader emphasis on detailed, organized responses whenever applicable.\n\n5. **Avoid Generic Praise:**\n   - Ensure the summary does not focus excessively on generic praise but instead aligns with the specific preference for detailed explanations and supportive context.\n   - Include specific context and examples to reinforce the distinct patterns observed in the user’s history.\n\n---\n\nWhen deploying, this summary process will automatically identify and summarize the nuanced preferences based on the user's provided history, ensuring personalized and effective preference summaries.\n",
+      "summary_task_version": "fixed-v1",
+      "final_reward_parameter_sha256": "910604974b4fcf74470dee34d3152e4372e9e4c31e63ce7709a626815bd7b43b",
+      "data_sha256": {
+        "train.jsonl": "d926b7cfa1ea8515ccf3831a9139438cd725bc93fa30963ce829861ccb4c7281",
+        "test.jsonl": "6fe3f87511d63270aa43ffd97e95418b951107d9947fdee2809f30fab299ff6f"
+      }
+    },
+    {
+      "dataset": "prism",
+      "run_directory": "final-seed-42-reviewed/runs/prism/attempt-001",
+      "run_file_sha256": {
+        "config.json": "2fabdd345471d55e1236a87d331032a3dd3a2c1ecb4e6c883f54816bfdc11181",
+        "metrics.json": "5decfd11e02a93fcfc63484fec5f7f2ad159740b3ff6a72a80f848d492e1eaac",
+        "split.json": "e8e21972990441b7098e257621a0e309f08bfb10510bebaa75ce2db4dc307fb7",
+        "test-predictions.json": "564fa39d235813ba4a891f30deab1e55a4eb8e833332f8903eebb18fe2b05197",
+        "selected-instruction.txt": "b12bd5fe41a64176132dc7b5dd6eb0f705059c9b28fb927da79cf736400d1608"
+      },
+      "selected_instruction": "**Instructions for Preference Summarizer:**\n\n1. **Preserve Preference Trends:**\n   - Identify the user's tendency to choose detailed, logical, and unbiased responses over abstract ones or vague formulations.\n   - Recognize that these responses often convey respect, empathy, and specific logical steps.\n   \n2. **Highlight Actionability and Clarity:**\n   - Ensure that the extracted summary supports specific, logical steps and tangible actions, promoting user preference for a clear and actionable tone.\n   \n3. **Maintain Collaboration and Empathy:**\n   - Summaries should maintain collaborative engagement and empathy, aligning with user preference for compassionate and clear explanations.\n   \n4. **Encourage Logical Well-Structuredness:**\n   - Summaries whose structure and content reflect logical reasoning and preserve a clear path towards the outcome are favored.\n   \n5. **Avoid Abstract Environments:**\n   - Omit vague sentiments and absences of clear steps, which are preferences. Rather encourage actionable advice that is both clear and respectful.\n   \n6. **Treating Ambiguity with Flexibility:**\n   - Allow room for nuance and adjust according to the specific pattern of preferences. Ensure the guidance is flexible despite clear, evident patterns.\n\n- **Logotherapy in Guidance:**\n  - Use a logotherapy approach to help users comprehend logic in action, empathy’s role, and clear structure—provided that examples demonstrate diverse levels of preference accurately.\n\nProposed guidelines prioritize identifying and exploiting the core preferences proximate to user history, acknowledging the reluctance to force binary categorizations across users without warrant—and using the logotherapy as a backdrop to explain the variability in extraction logic. This will ensure the instruction stops unneeded repetitions and instead focuses on executing the requisite logic in logs and structure efficiently.\n",
+      "summary_task_version": "fixed-prism-v1",
+      "final_reward_parameter_sha256": "1505128fa090f44101ff55f6150804de51dc941e66ff6e310d9057b1ff16f082",
+      "data_sha256": {
+        "train.jsonl": "99b2c2a1e73daf93bebda69e452dfc0e25d6eff5fedae39c23e2de549ecba788",
+        "test.jsonl": "aea201fa3035f5054e354ef95b15fbcf33d1ee078c80478174c145506896b9dd"
+      }
+    }
+  ],
+  "plus_source": "https://arxiv.org/html/2507.13579v4",
+  "plus_references": {
+    "uf-p-2": {
+      "accuracy_percent": 69.4,
+      "interval_95_pp": 2.81,
+      "seeds": 3,
+      "source": "Table 1: mean and two-sided 95% t-interval over 3 seeds"
+    },
+    "prism": {
+      "accuracy_percent": 62.9,
+      "interval_95_pp": null,
+      "seeds": null,
+      "source": "Table 8: no interval or seed count reported"
+    },
+    "uf-p-4": {
+      "accuracy_percent": 62.1,
+      "interval_95_pp": 0.69,
+      "seeds": 3,
+      "source": "Table 1: mean and two-sided 95% t-interval over 3 seeds"
+    }
+  },
+  "smoothing_window_rounds": 5,
+  "scored_pair": "eval",
+  "correct_if": "chosen_reward > rejected_reward",
+  "csv_sha256": {
+    "test-rewards.csv": "a6ddc3a25ad8b1ac31cbf22049a201c3a46a82788d602c869a191e05e841dce0",
+    "final-accuracy.csv": "92ed40109c8cbc80feec0748e303183bc4aec818572a812ad6db0855cdfaa5f6",
+    "training-curves.csv": "c8e429aa9f86567d39d0d80031ce8fa00baa1ea889f3f35d37692843fada4bdc"
+  }
+}

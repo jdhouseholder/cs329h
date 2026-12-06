@@ -1,0 +1,8 @@
+{
+  "data/prism/test.jsonl": "aea201fa3035f5054e354ef95b15fbcf33d1ee078c80478174c145506896b9dd",
+  "data/prism/train.jsonl": "99b2c2a1e73daf93bebda69e452dfc0e25d6eff5fedae39c23e2de549ecba788",
+  "data/uf-p-2/test.jsonl": "4f0ab1a67163f68be1ac7ebaa630f2479223167cd65c228c2e82cf66d999a2a3",
+  "data/uf-p-2/train.jsonl": "26c3ce0f5d41456d6975ea0fd32695ef19aa1935184dfdc75e95b5dc39dc55ef",
+  "data/uf-p-4/test.jsonl": "6fe3f87511d63270aa43ffd97e95418b951107d9947fdee2809f30fab299ff6f",
+  "data/uf-p-4/train.jsonl": "d926b7cfa1ea8515ccf3831a9139438cd725bc93fa30963ce829861ccb4c7281"
+}

@@ -1,5 +1,7 @@
 # CS329H
 
+**[Read the preprint (PDF)](paper/pplus.pdf)** · Stanford CS329H course project
+
 PPLUS replaces PPO fine-tuning of the PLUS preference summarizer with GEPA prompt optimization. A frozen Qwen2.5-3B-Instruct summarizes each user's past choices. A Qwen2.5-0.5B-Instruct reward model learns to rank responses using those summaries.
 
 ## Results
